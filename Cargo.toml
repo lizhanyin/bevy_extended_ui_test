@@ -1,0 +1,67 @@
+[package]
+name = "ui-test"
+version = "0.1.0"
+edition = "2024"
+description = ""
+authors = ["lizy"]
+
+
+[[bin]]
+name = "ui-test"
+path = "src/main.rs"
+
+[features]
+default = []
+dev = ["bevy/file_watcher", "bevy/trace"]
+
+[dependencies]
+bevy = { version = "0.18", default-features = false, features = [
+    "debug",
+    "bevy_core_pipeline",
+    "bevy_render",
+    "bevy_sprite",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_asset",
+    "bevy_state",
+    "bevy_winit",
+    "bevy_log",
+    "bevy_color",
+    "multi_threaded",
+    "picking",
+    "ui_picking",
+    "default_font",
+    "png",
+    "jpeg",
+    "x11",
+    "wayland",
+] }
+
+bevy_extended_ui = { git = "https://github.com/exepta/bevy_extended_ui.git", branch = "fix/issue-227-css-color-bug-impact-backgounds", default-features = false, features = [
+    "css-breakpoints",
+] }
+bevy_extended_ui_macros = { git = "https://github.com/exepta/bevy_extended_ui.git", branch = "fix/issue-227-css-color-bug-impact-backgounds" }
+
+image = "0.25"
+png = "0.18"
+
+flate2 = "1.0"
+
+byteorder = "1.5"
+
+thiserror = "2.0"
+anyhow = "1.0"
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+
+directories = "6.0"
+
+[build-dependencies]
+
+[profile.dev.package."*"]
+opt-level = 3
