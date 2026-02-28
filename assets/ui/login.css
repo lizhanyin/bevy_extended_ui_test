@@ -129,14 +129,12 @@ body {
   background-image: url("Prguse_64.png");
 } */
 
-/**
- * here if dont set background, the button will be invisible, but it can still receive click events
- */
 .btn-login {
   width: clamp(35px, 12vw, 50px);
   height: clamp(35px, 4.5vh, 50px);
   padding: 8px 16px;
   /* background: linear-gradient(180deg, #ffd700 0%, #cc9900 100%); */
+  /* background: rgba(255, 255, 255, 0); */
   border: none;
   border-radius: 4px;
   color: #eb1010;
